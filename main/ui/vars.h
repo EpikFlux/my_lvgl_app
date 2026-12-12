@@ -62,6 +62,8 @@ extern bool get_var_right_indicator_value();
 extern void set_var_right_indicator_value(bool value);
 extern bool get_var_hazard_value();
 extern void set_var_hazard_value(bool value);
+extern float get_var_tyre_pressure();
+extern void set_var_tyre_pressure(float value);
 
 #ifdef __cplusplus
 }

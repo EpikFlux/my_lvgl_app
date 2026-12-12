@@ -84,6 +84,7 @@ FLOAT_VAR(coolant_temp, 0.0f)
 BOOL_VAR(left_indicator_value, false)
 BOOL_VAR(right_indicator_value, false)
 BOOL_VAR(hazard_value, false)
+FLOAT_VAR(tyre_pressure, 0)
 
 STR_VAR(nav_dist_text, 16)
 STR_VAR(nav_street, 48)
