@@ -9,6 +9,7 @@
 
 #include "ui.h"
 #include "my_vars.h"
+#include "call_vars.h"
 
 static const char *TAG = "MY_APP";
 
@@ -22,12 +23,13 @@ static void eez_ui_task(void *arg)
         {
 
             ui_vars_poll();
+            ui_call_poll();
             ui_tick();
 
             esp_lv_adapter_unlock();
         }
 
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(33));
     }
 }
 
@@ -86,6 +88,7 @@ void app_main(void)
     if (esp_lv_adapter_lock(-1) == ESP_OK)
     {
         ui_vars_init();
+        ui_call_init();
         ui_init();
         esp_lv_adapter_unlock();
     }

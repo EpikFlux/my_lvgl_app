@@ -1,6 +1,6 @@
 #include "images.h"
 
-const ext_img_desc_t images[18] = {
+const ext_img_desc_t images[20] = {
     { "left_indicator", &img_left_indicator },
     { "right_indicator", &img_right_indicator },
     { "odometer", &img_odometer },
@@ -19,4 +19,6 @@ const ext_img_desc_t images[18] = {
     { "u_turn_right", &img_u_turn_right },
     { "roundabout_right", &img_roundabout_right },
     { "flag", &img_flag },
+    { "call", &img_call },
+    { "call_end", &img_call_end },
 };

@@ -25,6 +25,8 @@ extern const lv_img_dsc_t img_turn_sharp_right;
 extern const lv_img_dsc_t img_u_turn_right;
 extern const lv_img_dsc_t img_roundabout_right;
 extern const lv_img_dsc_t img_flag;
+extern const lv_img_dsc_t img_call;
+extern const lv_img_dsc_t img_call_end;
 
 #ifndef EXT_IMG_DESC_T
 #define EXT_IMG_DESC_T
@@ -34,7 +36,7 @@ typedef struct _ext_img_desc_t {
 } ext_img_desc_t;
 #endif
 
-extern const ext_img_desc_t images[18];
+extern const ext_img_desc_t images[20];
 
 #ifdef __cplusplus
 }

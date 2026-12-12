@@ -1,10 +1,10 @@
-
 idf_component_register(
     SRCS
         "my_lvgl_app.c"
         "my_vars.c"
         "../components/waveshare_rgb_lcd_port.c"
-
+        "call_vars.c"
+            
 
         # EEZ generated source files
         "ui/ui.c"
@@ -17,6 +17,7 @@ idf_component_register(
         "ui/ui_font_nav_64.c"
         "ui/ui_font_rajdhani_bold_120_speed.c"
         "ui/ui_font_speed_160_rajdhani_bold.c"
+        "ui/ui_font_call_36.c"
 
         # EEZ generated images
         "ui/ui_image_battery.c"
@@ -37,6 +38,8 @@ idf_component_register(
         "ui/ui_image_turn_slight_left.c"
         "ui/ui_image_turn_slight_right.c"
         "ui/ui_image_u_turn_right.c"
+        "ui/ui_image_call.c"
+        "ui/ui_image_call_end.c"
 
     INCLUDE_DIRS
         "."

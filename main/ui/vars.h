@@ -64,6 +64,10 @@ extern bool get_var_hazard_value();
 extern void set_var_hazard_value(bool value);
 extern float get_var_tyre_pressure();
 extern void set_var_tyre_pressure(float value);
+extern int32_t get_var_call_state();
+extern void set_var_call_state(int32_t value);
+extern const char *get_var_call_name();
+extern void set_var_call_name(const char *value);
 
 #ifdef __cplusplus
 }

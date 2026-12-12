@@ -11,6 +11,7 @@ extern const lv_font_t ui_font_speed_160_rajdhani_bold;
 extern const lv_font_t ui_font_gear_120;
 extern const lv_font_t ui_font_rajdhani_bold_120_speed;
 extern const lv_font_t ui_font_nav_64;
+extern const lv_font_t ui_font_call_36;
 
 #ifndef EXT_FONT_DESC_T
 #define EXT_FONT_DESC_T
