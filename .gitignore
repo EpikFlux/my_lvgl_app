@@ -1,0 +1,19 @@
+
+# ESP-IDF build files
+build/
+
+# Managed components (downloaded dependencies)
+managed_components/
+
+# Old configuration files
+sdkconfig.old
+
+# Editor files
+.vscode/
+
+# Generated clangd configuration
+.clangd
+
+# OS files
+.DS_Store
+Thumbs.db
