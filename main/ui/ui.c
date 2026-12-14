@@ -748,7 +748,7 @@ native_var_t native_vars[] = {
     { NATIVE_VAR_TYPE_BOOLEAN, get_var_left_indicator_value, set_var_left_indicator_value }, 
     { NATIVE_VAR_TYPE_BOOLEAN, get_var_right_indicator_value, set_var_right_indicator_value }, 
     { NATIVE_VAR_TYPE_BOOLEAN, get_var_hazard_value, set_var_hazard_value }, 
-    { NATIVE_VAR_TYPE_FLOAT, get_var_tyre_pressure, set_var_tyre_pressure }, 
+    { NATIVE_VAR_TYPE_INTEGER, get_var_tyre_pressure, set_var_tyre_pressure }, 
     { NATIVE_VAR_TYPE_INTEGER, get_var_call_state, set_var_call_state }, 
     { NATIVE_VAR_TYPE_STRING, get_var_call_name, set_var_call_name }, 
 };

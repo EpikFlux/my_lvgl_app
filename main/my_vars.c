@@ -84,7 +84,7 @@ FLOAT_VAR(coolant_temp, 0.0f)
 BOOL_VAR(left_indicator_value, false)
 BOOL_VAR(right_indicator_value, false)
 BOOL_VAR(hazard_value, false)
-FLOAT_VAR(tyre_pressure, 0)
+INT_VAR(tyre_pressure, 0)    
 
 STR_VAR(nav_dist_text, 16)
 STR_VAR(nav_street, 48)
@@ -107,9 +107,11 @@ static struct {
     volatile uint8_t  lock;
     volatile uint32_t odo_km;
     volatile uint16_t mileage_x10;     /* 0.1 km/l */
+    volatile uint16_t tyre_x10;        /* psi * 10, 0xFFFF = no sensor */
+    volatile uint32_t last_slow_ms;    /* last 0x103 frame */
     volatile uint32_t last_rx_ms;      /* last 0x100 frame */
     volatile bool     can_seen;
-} raw = { .gear_pos = 1, .coolant_raw = 40 };
+} raw = { .gear_pos = 1, .coolant_raw = 40, .tyre_x10 = 0xFFFF };
 
 /* ------------------------------------------------------------------ */
 /* Navigation staging buffer (written by BLE task, copied by LVGL task)*/
@@ -140,7 +142,7 @@ void ui_vars_init(void)
 /*  0x101 (200 ms):   0 coolant+40 | 1 fuel | 2-3 batt mV | 4 mode     */
 /*                    5 view | 6-7 range km                            */
 /*  0x102 (100 ms):   0 lock_state | 1 bit0 ignition                   */
-/*  0x103 (1 s):      0-3 odometer km | 4-5 mileage x10 (km/l)         */
+/*  0x103 (1 s): 0-3 odometer km | 4-5 mileage x10 | 6-7 tyre psi x10 (0xFFFF = none) */
 /* All multi-byte values are little endian.                            */
 /* ------------------------------------------------------------------ */
 void ui_vars_on_can(uint32_t id, const uint8_t *d, uint8_t len)
@@ -172,6 +174,8 @@ void ui_vars_on_can(uint32_t id, const uint8_t *d, uint8_t len)
         if (len < 6) return;
         raw.odo_km      = (uint32_t)d[0] | ((uint32_t)d[1] << 8) | ((uint32_t)d[2] << 16) | ((uint32_t)d[3] << 24);
         raw.mileage_x10 = (uint16_t)(d[4] | (d[5] << 8));
+        if (len >= 8) raw.tyre_x10 = (uint16_t)(d[6] | (d[7] << 8));
+        raw.last_slow_ms = now_ms();
         break;
     default:
         break;
@@ -246,11 +250,13 @@ static void fake_tick(uint32_t t)
     raw.fuel      = (uint8_t)(100 - (t / 300) % 101);
     raw.batt_mv   = 12500;
     raw.mode      = (uint8_t)((t / 4000) % 3);
-    raw.view      = (t / 15000) % 1;
+    raw.view      = (t / 15000) % 2;
     raw.range_km  = 130;
-    raw.lock      = 1;
+    raw.lock      = ((t % 60000) < 4000) ? 0 : 1;   /* locked for 4 s, then unlocked, every 60 s */
     raw.odo_km    = 1088;
     raw.mileage_x10 = 199;
+    raw.tyre_x10     = (uint16_t)(280 + tri / 62);   /* sweeps about 28..36 psi */
+    raw.last_slow_ms = t;
     raw.last_rx_ms = t;
     raw.can_seen   = true;
 
@@ -343,6 +349,10 @@ void ui_vars_poll(void)
     /* ---- 0x103 ---- */
     odometer_reading = (raw.odo_km > 0x7FFFFFFFu) ? 0x7FFFFFFF : (int32_t)raw.odo_km;
     mileage          = raw.mileage_x10 / 10.0f;
+    bool tyre_fresh = raw.last_slow_ms != 0 && (now - raw.last_slow_ms) <= 3000;
+    if (can_ok && tyre_fresh && raw.tyre_x10 != 0xFFFF) {
+        tyre_pressure = (raw.tyre_x10 + 5) / 10;      /* rounds to the nearest whole psi */
+    }
 
     /* ---- blink (only if C owns it) ---- */
 #if BLINK_IN_C
