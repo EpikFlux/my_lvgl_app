@@ -24,9 +24,9 @@
 /* ------------------------------------------------------------------ */
 /* Build options                                                       */
 /* ------------------------------------------------------------------ */
-#define UI_FAKE_DATA        1     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
+#define UI_FAKE_DATA        0     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
 #define BLINK_IN_C          0     /* 1 = C toggles blink_phase. 0 = your Flow loop does it  */
-#define VIEW_SWITCH_IN_C    1     /* 1 = C switches Main <-> nav page from the CAN "view" byte */
+#define VIEW_SWITCH_IN_C    0     /* 1 = C switches Main <-> nav page from the CAN "view" byte */
 
 #define CAN_TIMEOUT_MS      500
 #define NAV_TIMEOUT_MS      5000
@@ -70,7 +70,7 @@ INT_VAR(rpm_h, 0)
 INT_VAR(rpm_red, 0)
 INT_VAR(mode_id, 0)             /* 0 ECO, 1 RAIN, 2 SPORT */
 INT_VAR(fuel, 0)                /* 0..100 % */
-INT_VAR(blink_phase, 0)         /* if you untick Native in EEZ, delete this line */
+// INT_VAR(blink_phase, 0)         /* if you untick Native in EEZ, delete this line */
 INT_VAR(lock_state, 0)          /* 0 locked, 1 unlocked, 2 denied. Boot locked. */
 FLOAT_VAR(mileage, 0.0f)        /* km/l */
 INT_VAR(range, 0)               /* km */

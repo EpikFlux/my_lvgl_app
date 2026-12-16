@@ -1071,7 +1071,7 @@ void tick_screen_main() {
         }
     }
     {
-        int32_t new_val = evalIntegerProperty(flowState, 35, 4, "Failed to evaluate Value in Bar widget");
+        int32_t new_val = evalIntegerProperty(flowState, 34, 4, "Failed to evaluate Value in Bar widget");
         int32_t cur_val = lv_bar_get_value(objects.fuel_indicator);
         if (new_val != cur_val) {
             tick_value_change_obj = objects.fuel_indicator;
@@ -1080,7 +1080,7 @@ void tick_screen_main() {
         }
     }
     {
-        bool new_val = evalBooleanProperty(flowState, 35, 3, "Failed to evaluate Hidden flag");
+        bool new_val = evalBooleanProperty(flowState, 34, 3, "Failed to evaluate Hidden flag");
         bool cur_val = lv_obj_has_flag(objects.fuel_indicator, LV_OBJ_FLAG_HIDDEN);
         if (new_val != cur_val) {
             tick_value_change_obj = objects.fuel_indicator;
@@ -1093,7 +1093,7 @@ void tick_screen_main() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 36, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 35, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.mileage_reading_2);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.mileage_reading_2;
@@ -2149,7 +2149,7 @@ void tick_screen_nav() {
         }
     }
     {
-        bool new_val = evalBooleanProperty(flowState, 39, 3, "Failed to evaluate Hidden flag");
+        bool new_val = evalBooleanProperty(flowState, 38, 3, "Failed to evaluate Hidden flag");
         bool cur_val = lv_obj_has_flag(objects.gear_indicator_1_n, LV_OBJ_FLAG_HIDDEN);
         if (new_val != cur_val) {
             tick_value_change_obj = objects.gear_indicator_1_n;
@@ -2162,7 +2162,7 @@ void tick_screen_nav() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 41, 4, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 40, 4, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.gear_indicator_1_num);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.gear_indicator_1_num;
@@ -2171,7 +2171,7 @@ void tick_screen_nav() {
         }
     }
     {
-        bool new_val = evalBooleanProperty(flowState, 41, 3, "Failed to evaluate Hidden flag");
+        bool new_val = evalBooleanProperty(flowState, 40, 3, "Failed to evaluate Hidden flag");
         bool cur_val = lv_obj_has_flag(objects.gear_indicator_1_num, LV_OBJ_FLAG_HIDDEN);
         if (new_val != cur_val) {
             tick_value_change_obj = objects.gear_indicator_1_num;

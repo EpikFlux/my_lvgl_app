@@ -4,6 +4,7 @@ idf_component_register(
         "my_vars.c"
         "../components/waveshare_rgb_lcd_port.c"
         "call_vars.c"
+        "uart_link.c"
             
 
         # EEZ generated source files

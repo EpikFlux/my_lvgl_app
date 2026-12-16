@@ -10,6 +10,8 @@
 #include "ui.h"
 #include "my_vars.h"
 #include "call_vars.h"
+#include "uart_link.h"
+#define RX_GPIO GPIO_NUM_43
 
 static const char *TAG = "MY_APP";
 
@@ -35,7 +37,7 @@ static void eez_ui_task(void *arg)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Initializing Waveshare LCD");
+    esp_log_level_set("*", ESP_LOG_NONE);
 
     const esp_lv_adapter_rotation_t rotation =
         ESP_LV_ADAPTER_ROTATE_0;
@@ -84,6 +86,8 @@ void app_main(void)
     // 5. Start LVGL adapter
     ESP_ERROR_CHECK(esp_lv_adapter_start());
 
+    uart_link_start(RX_GPIO, 115200);  
+
     // 6. Initialize EEZ variables and UI
     if (esp_lv_adapter_lock(-1) == ESP_OK)
     {
@@ -101,8 +105,4 @@ void app_main(void)
         NULL,
         5,
         NULL);
-
-    ESP_LOGI(TAG, "Starting LVGL widgets demo");
-
-    ESP_LOGI(TAG, "EEZ UI started");
 }
