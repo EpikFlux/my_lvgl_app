@@ -68,6 +68,8 @@ extern int32_t get_var_call_state();
 extern void set_var_call_state(int32_t value);
 extern const char *get_var_call_name();
 extern void set_var_call_name(const char *value);
+extern int32_t get_var_view();
+extern void set_var_view(int32_t value);
 
 #ifdef __cplusplus
 }

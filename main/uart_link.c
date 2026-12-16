@@ -65,10 +65,10 @@ static void link_task(void *arg)
         for (int i = 0; i < n; i++) uart_link_feed(buf[i]);
 
         uint32_t now = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
-        if (now - last >= 1000) {
-            last = now;
-            printf("uart_link ok=%lu bad=%lu\n", (unsigned long)link_frames_ok, (unsigned long)link_frames_bad);
-        }
+        // if (now - last >= 1000) {
+        //     last = now;
+        //     printf("uart_link ok=%lu bad=%lu\n", (unsigned long)link_frames_ok, (unsigned long)link_frames_bad);
+        // }
     }
 }
 

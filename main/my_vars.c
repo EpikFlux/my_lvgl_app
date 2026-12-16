@@ -24,9 +24,9 @@
 /* ------------------------------------------------------------------ */
 /* Build options                                                       */
 /* ------------------------------------------------------------------ */
-#define UI_FAKE_DATA        0     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
+#define UI_FAKE_DATA        1     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
 #define BLINK_IN_C          0     /* 1 = C toggles blink_phase. 0 = your Flow loop does it  */
-#define VIEW_SWITCH_IN_C    0     /* 1 = C switches Main <-> nav page from the CAN "view" byte */
+#define VIEW_SWITCH_IN_C    1     /* 1 = C switches Main <-> nav page from the CAN "view" byte */
 
 #define CAN_TIMEOUT_MS      500
 #define NAV_TIMEOUT_MS      5000
@@ -84,7 +84,8 @@ FLOAT_VAR(coolant_temp, 0.0f)
 BOOL_VAR(left_indicator_value, false)
 BOOL_VAR(right_indicator_value, false)
 BOOL_VAR(hazard_value, false)
-INT_VAR(tyre_pressure, 0)    
+INT_VAR(tyre_pressure, 0) 
+INT_VAR(view, 0)
 
 STR_VAR(nav_dist_text, 16)
 STR_VAR(nav_street, 48)
@@ -250,7 +251,7 @@ static void fake_tick(uint32_t t)
     raw.fuel      = (uint8_t)(100 - (t / 300) % 101);
     raw.batt_mv   = 12500;
     raw.mode      = (uint8_t)((t / 4000) % 3);
-    raw.view      = (t / 15000) % 2;
+    raw.view      = ((t % 20000) < 10000) ? 0 : 1;
     raw.range_km  = 130;
     raw.lock      = ((t % 60000) < 4000) ? 0 : 1;   /* locked for 4 s, then unlocked, every 60 s */
     raw.odo_km    = 1088;
@@ -260,13 +261,28 @@ static void fake_tick(uint32_t t)
     raw.last_rx_ms = t;
     raw.can_seen   = true;
 
-    static uint32_t last_icon = 0xFFFFFFFF;
-    uint32_t icon = (t / 2000) % 10;
-    if (icon != last_icon) {
-        last_icon = icon;
-        uint8_t p[8 + 7] = { 1, (uint8_t)icon, 250 & 0xFF, 250 >> 8, 20, 0, 64, 0, 'M','G',' ','R','o','a','d' };
-        ui_vars_on_nav_packet(p, sizeof p);
-    }
+static uint32_t last_nav_update = 0;
+
+if (t - last_nav_update >= 500) {
+    last_nav_update = t;
+
+    uint8_t icon = (t / 2000) % 10;
+
+    uint8_t p[8 + 7] = {
+        1,
+        icon,
+        250 & 0xFF,
+        250 >> 8,
+        (uint8_t)((t / 60000) % 60),
+        0,
+        64,
+        0,
+        'M','G',' ','R','o','a','d'
+    };
+
+    ui_vars_on_nav_packet(p, sizeof p);
+}
+
 }
 #endif
 
@@ -288,20 +304,12 @@ static void apply_rpm(int32_t rpm)
 #if VIEW_SWITCH_IN_C
 static void update_view(void)
 {
-    static bool was_unlocked = false;
-    static int  shown = 0;
-
-    if (lock_state != 1) { was_unlocked = false; return; }
-
-    if (!was_unlocked) {          /* your Flow loads Main on unlock */
-        was_unlocked = true;
-        shown = 0;
+    if (lock_state != 1) {
+        view = 0;
+        return;
     }
-    int want = raw.view ? 1 : 0;
-    if (want != shown) {
-        shown = want;
-        lv_screen_load(want ? objects.nav : objects.main);
-    }
+
+    view = raw.view ? 1 : 0;
 }
 #endif
 
