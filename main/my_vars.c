@@ -24,7 +24,7 @@
 /* ------------------------------------------------------------------ */
 /* Build options                                                       */
 /* ------------------------------------------------------------------ */
-#define UI_FAKE_DATA        1     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
+#define UI_FAKE_DATA        0     /* 1 = generate fake data (bench test, no CAN/BLE needed) */
 #define BLINK_IN_C          0     /* 1 = C toggles blink_phase. 0 = your Flow loop does it  */
 #define VIEW_SWITCH_IN_C    1     /* 1 = C switches Main <-> nav page from the CAN "view" byte */
 

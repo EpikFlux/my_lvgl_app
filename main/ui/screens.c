@@ -786,7 +786,7 @@ void create_screen_main() {
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.obj22 = obj;
-                    lv_obj_set_pos(obj, 335, 556);
+                    lv_obj_set_pos(obj, 347, 555);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfaf9f9), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -2040,7 +2040,7 @@ void create_screen_nav() {
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.obj61 = obj;
-                    lv_obj_set_pos(obj, 335, 556);
+                    lv_obj_set_pos(obj, 347, 555);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfaf9f9), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
